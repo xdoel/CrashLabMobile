@@ -1,0 +1,31 @@
+
+name: Build CRASHLAB Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Extraer ZIP
+        run: |
+          unzip CrashLabMobile_Godot_Proyecto.zip
+          mkdir -p build
+
+      - name: Compilar APK
+        run: |
+          godot --headless --path CrashLab_Godot --export-debug "Android" build/CrashLabMobile.apk
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrashLabMobile-APK
+          path: build/CrashLabMobile.apk
