@@ -16,12 +16,13 @@ jobs:
       - name: Descargar proyecto
         uses: actions/checkout@v4
 
-      - name: Extraer proyecto
+      - name: Extraer y corregir proyecto
         run: |
           unzip -o CrashLabMobile_Godot_Proyecto.zip
           test -f CrashLab_Godot/project.godot
+          sed -i 's/gradle_build\/use_gradle_build=false/gradle_build\/use_gradle_build=true/' CrashLab_Godot/export_presets.cfg
+          sed -i 's/gradle_build\/target_sdk=35/gradle_build\/target_sdk=34/' CrashLab_Godot/export_presets.cfg
           mkdir -p CrashLab_Godot/build
-          mkdir -p /root/.config/godot
 
       - name: Configurar rutas de Godot
         run: |
