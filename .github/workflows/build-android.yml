@@ -37,11 +37,13 @@ jobs:
 
       - name: Descargar plantillas Godot 4.4.1
         run: |
+          apt-get update
+          apt-get install -y curl unzip
           mkdir -p /tmp/godot-templates
           curl -fL https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz -o /tmp/templates.tpz
           unzip -q /tmp/templates.tpz -d /tmp/godot-templates
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          cp -r /tmp/godot-templates/templates/. "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+          mkdir -p /github/home/.local/share/godot/export_templates/4.4.1.stable
+          cp -r /tmp/godot-templates/templates/. /github/home/.local/share/godot/export_templates/4.4.1.stable/
           
       - name: Exportar APK
         run: |
